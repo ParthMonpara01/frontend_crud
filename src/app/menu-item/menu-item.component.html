@@ -1,0 +1,70 @@
+<h1>Menu Item</h1>
+<h2>Add Menu Item</h2>
+
+<label>Name:</label>
+<input type="text" [(ngModel)]="newMenuItem.name">
+
+<br><br>
+
+<label>Price:</label>
+<input type="number" [(ngModel)]="newMenuItem.price">
+
+<br><br>
+
+<label>Slogan:</label>
+<input type="text" [(ngModel)]="newMenuItem.slogan">
+
+<br><br>
+
+<label>Category:</label>
+
+<select [(ngModel)]="newMenuItem.category.id">
+
+  <option *ngFor="let category of categories" [value]="category.id">
+
+    {{category.name}}
+
+  </option>
+
+</select>
+
+<br><br>
+
+<button (click)="addMenuItem()">
+
+  Add Menu Item
+
+</button>
+<table border="1" class="MenuItem">
+
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Name</th>
+      <th>Price</th>
+      <th>Slogan</th>
+      <th>Menu Item Category</th>
+      <th>Edit</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <tr *ngFor="let item of menuItems">
+
+      <td>{{item.id}}</td>
+      <td>{{item.name}}</td>
+      <td>{{item.price}}</td>
+      <td>{{item.slogan}}</td>
+      <td>{{item.category?.name}}</td>
+      <td><button [routerLink]="['/menu-item-edit', item.id]">
+          Edit
+        </button><button (click)="deleteMenuItem(item.id)">
+
+          Delete
+
+        </button></td>
+        
+    </tr>
+  </tbody>
+
+</table>

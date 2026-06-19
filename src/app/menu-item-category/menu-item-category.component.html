@@ -1,0 +1,68 @@
+<h2>Menu Item Categories</h2>
+
+<table border="1">
+
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Description</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        <tr *ngFor="let category of categories">
+            <td>{{category.id}}</td>
+            <td>{{category.name}}</td>
+            <td>{{category.description}}</td>
+            <td><button (click)="deleteCategory(category.id)">Delete</button></td>
+            <td>
+                <button [routerLink]="['/edit-category', category.id]">
+                    Edit
+                </button>
+            </td>
+        </tr>
+    </tbody>
+
+</table>
+
+<h2>Add Category</h2>
+
+<input type="text" placeholder="Category Name" [(ngModel)]="newCategory.name">
+
+<br><br>
+
+<input type="text" placeholder="Description" [(ngModel)]="newCategory.description">
+
+<br><br>
+
+<button (click)="addCategory()">
+
+    Add Category
+
+</button>
+
+<hr>
+
+<br>
+
+<button
+  (click)="previousPage()">
+
+  Previous
+
+</button>
+
+<span>
+
+  Page {{ currentPage + 1 }}
+
+</span>
+
+<button
+  (click)="nextPage()">
+
+  Next
+
+</button>

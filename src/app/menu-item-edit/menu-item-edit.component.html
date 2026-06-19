@@ -1,0 +1,42 @@
+<h2>Edit Menu Item</h2>
+
+<label>Name</label>
+<input
+  type="text"
+  [(ngModel)]="menuItem.name">
+
+<br><br>
+
+<label>Price</label>
+<input
+  type="number"
+  [(ngModel)]="menuItem.price">
+
+<br><br>
+
+<label>Slogan</label>
+<input
+  type="text"
+  [(ngModel)]="menuItem.slogan">
+
+<br><br>
+
+<label>Category</label>
+
+<select [(ngModel)]="menuItem.category.id">
+
+  <option
+    *ngFor="let category of categories"
+    [value]="category.id">
+
+    {{ category.name }}
+
+  </option>
+
+</select>
+<button
+  (click)="updateMenuItem()">
+
+  Update Menu Item
+
+</button>
